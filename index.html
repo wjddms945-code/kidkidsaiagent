@@ -2562,7 +2562,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 
 /* ── Step3 패키지 카드 (기존 — 하위호환) ── */
 .s3-pkg-card{background:var(--white);border:1.5px solid var(--border);border-radius:16px;padding:24px 24px 20px;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:border-color .18s,box-shadow .18s,transform .15s;}
-/* 조합 번호 · 유형 라벨 */
+/* 모음 번호 · 유형 라벨 */
 .s3-top-label{font-size:12px;font-weight:800;color:var(--primary-dark);margin-bottom:4px;letter-spacing:.1px;}
 .s3-top-label-ai{background:linear-gradient(135deg,#3AAEE0,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
 .s3-pkg-card:hover{border-color:var(--primary);box-shadow:0 8px 28px rgba(58,174,224,.14);transform:translateY(-2px);}
@@ -2603,7 +2603,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 .s3-sel-num{display:none;position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;background:var(--primary);color:#fff;font-size:12px;font-weight:900;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(58,174,224,.4);}
 .s3-pkg-card.selected .s3-sel-num{display:flex;}
 .s3-pkg-card{position:relative;}
-/* STEP4 자료 조합 리스트 (우측 패널) */
+/* STEP4 자료 모음 리스트 (우측 패널) */
 .s4-combo-list{display:flex;flex-direction:column;gap:10px;padding:16px 20px;}
 .s4-combo-item{background:var(--gray-50,#f8fafc);border:1.5px solid var(--border);border-radius:12px;padding:13px 16px;cursor:pointer;transition:border-color .18s,background .18s;}
 .s4-combo-item:hover{border-color:var(--primary);background:var(--primary-light);}
@@ -2622,7 +2622,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 .s4-combo-chk{flex-shrink:0;padding-top:3px;}
 .s4-combo-chk input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--primary);}
 .s4-combo-body{flex:1;min-width:0;}
-/* STEP5 담긴 조합 요약 칩 */
+/* STEP5 담긴 모음 요약 칩 */
 .s5-summary-row{display:flex;flex-wrap:wrap;gap:8px;padding:14px 24px;border-top:1px solid var(--border);}
 .s5-summary-chip{font-size:12px;font-weight:700;padding:5px 13px;border-radius:100px;background:var(--primary-light);color:var(--primary-dark);border:1px solid rgba(58,174,224,.25);}
 
@@ -2971,7 +2971,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
   color:var(--primary-dark);
 }
 
-/* ── [수정 1] 별도 섹션 분리 — 하단 2컬럼 그리드 ── */
+/* ── 하단 2단 그리드 ── */
 .s4-bottom-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -3589,6 +3589,48 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 .s4n-mall-tab.active{color:var(--primary-dark);border-bottom-color:var(--primary);font-weight:800;}
 .s4n-mall-tab:not(.active):hover{color:var(--gray-800);background:var(--primary-light);}
 
+/* ── 준비물 선택형 UI (s4mall-) ── */
+.s4mall-ctrl-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 22px 8px;border-bottom:1px solid rgba(58,174,224,0.08);border-top:1px solid rgba(58,174,224,0.08);background:#fafcfe;}
+.s4mall-ctrl-left{display:flex;align-items:center;gap:4px;}
+.s4mall-ctrl-btn{background:none;border:none;font-size:12px;font-weight:700;color:var(--primary-dark);cursor:pointer;padding:2px 4px;font-family:inherit;text-decoration:underline;text-underline-offset:2px;}
+.s4mall-ctrl-btn:hover{color:var(--primary);}
+.s4mall-ctrl-divider{font-size:11px;color:var(--gray-300);padding:0 2px;}
+.s4mall-sel-count{font-size:12px;font-weight:700;color:var(--gray-500);}
+/* 상품 리스트 (스크롤 없음, 자연 늘어남) */
+.s4mall-product-list{display:flex;flex-direction:column;}
+.s4mall-card{display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;border-bottom:1px solid rgba(58,174,224,0.07);transition:background .15s;}
+.s4mall-card:last-child{border-bottom:none;}
+.s4mall-card:hover{background:rgba(58,174,224,0.04);}
+.s4mall-card.selected{background:rgba(58,174,224,0.06);box-shadow:inset 2px 0 0 var(--primary);}
+/* 체크 아이콘 */
+.s4mall-check{width:20px;height:20px;border-radius:50%;border:2px solid var(--gray-300);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.s4mall-card.selected .s4mall-check{background:var(--primary);border-color:var(--primary);}
+.s4mall-check-mark{display:none;color:#fff;font-size:11px;font-weight:900;line-height:1;}
+.s4mall-card.selected .s4mall-check-mark{display:block;}
+/* 썸네일 */
+.s4mall-thumb{width:52px;height:52px;border-radius:10px;background:var(--gray-50);border:1px solid var(--border);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.s4mall-thumb img{width:100%;height:100%;object-fit:cover;}
+/* 상품 정보 */
+.s4mall-info{flex:1;min-width:0;}
+.s4mall-badge{display:inline-block;font-size:9px;font-weight:800;padding:2px 7px;border-radius:10px;background:var(--primary-light);color:var(--primary-dark);border:1px solid rgba(58,174,224,0.2);margin-bottom:4px;}
+.s4mall-badge.best{background:#fff7ed;color:#c2410c;border-color:rgba(194,65,12,0.2);}
+.s4mall-badge.ai{background:linear-gradient(135deg,#e8f5fd,#f0f0ff);color:#4f46e5;}
+.s4mall-name{font-size:12px;font-weight:700;color:var(--gray-800);line-height:1.4;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.s4mall-price-row{display:flex;align-items:baseline;gap:5px;}
+.s4mall-price{font-size:13px;font-weight:900;color:var(--gray-900);}
+.s4mall-price-orig{font-size:11px;color:var(--gray-300);text-decoration:line-through;}
+/* 선택 요약 바 */
+.s4mall-summary{border-top:1px solid rgba(58,174,224,0.10);padding:14px 16px 16px;background:#fafcfe;}
+.s4mall-summary-info{margin-bottom:10px;}
+.s4mall-summary-count{display:block;font-size:13px;font-weight:800;color:var(--gray-800);margin-bottom:3px;}
+.s4mall-summary-hint{display:block;font-size:11px;color:var(--gray-400);line-height:1.5;}
+.s4mall-summary-btns{display:flex;gap:8px;}
+.s4mall-btn-cart{flex:1;padding:10px 0;border-radius:9px;border:1.5px solid var(--primary);background:var(--white);color:var(--primary);font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;transition:background .15s;}
+.s4mall-btn-cart:hover{background:var(--primary-light);}
+.s4mall-btn-buy{flex:1;padding:10px 0;border-radius:9px;border:none;background:var(--primary);color:#fff;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;transition:background .15s,transform .1s;}
+.s4mall-btn-buy:hover{background:var(--primary-dark);transform:translateY(-1px);}
+.s4mall-btn-cart:disabled,.s4mall-btn-buy:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+
 /* ══ 자료 미리보기 모달 ════════════════════════════════ */
 /* ── 수업 흐름안 미리보기 모달 (STEP4 전용) ── */
 .lesson-preview-overlay{display:none;position:fixed;inset:0;background:rgba(15,40,70,0.42);backdrop-filter:blur(6px);z-index:1200;align-items:center;justify-content:center;padding:20px;}
@@ -3770,7 +3812,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
       <div class="sb-icon">🗂️</div>
       <div class="sb-menu-text">
         함께하는 자료실
-        <span class="sb-menu-sub">내부 자료 기반 놀이자료 조합</span>
+        <span class="sb-menu-sub">내부 자료 기반 놀이자료 모음</span>
       </div>
     </button>
 
@@ -3922,7 +3964,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
   <div class="section-label">
     <div class="section-title-wrap">
       <div class="sec-dot"></div>
-      이달의 놀이자료 조합
+      이달의 놀이자료 모음
       <svg viewBox="0 0 24 24" fill="none" stroke="#9ab5c8" stroke-width="2" style="width:15px;height:15px;flex-shrink:0"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
     </div>
     <a class="section-more" href="#">전체보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><polyline points="9 18 15 12 9 6"/></svg></a>
@@ -3983,7 +4025,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
       <button class="load-more-btn" style="padding:8px 16px;font-size:12px;flex-shrink:0;"
         onclick="downloadAllMybox()">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        조합 자료 전체 다운로드
+        모음 자료 전체 다운로드
       </button>
     </div>
   </div>
@@ -4193,7 +4235,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
       <div class="sec-hd">
         <div class="sec-ttl">
           <div class="sec-ttl-dot"></div>
-          🏆 이달 많이 찾는 놀이자료 조합
+          🏆 이달 많이 찾는 놀이자료 모음
           <span class="sec-sub-lbl">검색 빈도 기준</span>
         </div>
         <button class="sec-more-btn">전체보기 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
@@ -4260,7 +4302,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
     <div class="step-arrow">›</div>
     <div class="step-item"><div class="step-dot" id="dot2">2</div><span class="step-label" id="lbl2">놀이 주제 확인</span></div>
     <div class="step-arrow">›</div>
-    <div class="step-item"><div class="step-dot" id="dot3">3</div><span class="step-label" id="lbl3">자료 조합 보기</span></div>
+    <div class="step-item"><div class="step-dot" id="dot3">3</div><span class="step-label" id="lbl3">자료 모음 보기</span></div>
     <div class="step-arrow">›</div>
     <div class="step-item"><div class="step-dot" id="dot4">4</div><span class="step-label" id="lbl4">놀이 흐름 확인</span></div>
   </div>
@@ -4387,11 +4429,11 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 
       <div class="bottom-actions">
         <button class="btn btn-ghost" onclick="goStep(1)">← 돌아가기</button>
-        <button class="btn btn-primary btn-lg" id="btnStep3" onclick="goStep3()" disabled style="opacity:.5;cursor:not-allowed">자료 조합 보기 →</button>
+        <button class="btn btn-primary btn-lg" id="btnStep3" onclick="goStep3()" disabled style="opacity:.5;cursor:not-allowed">자료 모음 보기 →</button>
       </div>
     </div>
 
-    <!-- STEP 3: 자료 조합 확인 -->
+    <!-- STEP 3: 자료 모음 확인 -->
     <div class="panel" id="step3">
       <!-- 기존 s3 id placeholder (null 참조 방지) -->
       <span id="s3TitleInput"  style="display:none"></span>
@@ -4406,8 +4448,8 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
       <span id="s3ExtraLen"    style="display:none"></span>
       <div class="panel-header">
         <div class="panel-step-badge">Step 03</div>
-        <div class="panel-title">수업에 사용할 자료 조합을 선택해 주세요</div>
-        <div class="panel-desc">영역별 대표 조합과 AI 추천 조합을 확인하고 선택해 보세요.</div>
+        <div class="panel-title">수업에 사용할 자료 모음을 선택해 주세요</div>
+        <div class="panel-desc">영역별 대표 모음과 AI 추천 모음을 확인하고 선택해 보세요.</div>
       </div>
       <div class="context-bar" id="contextBar3"><span class="cb-label">선택 조건</span></div>
       <div class="pkg-list-grid" id="pkgListGrid"></div>
@@ -4504,17 +4546,17 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
             선택한 패키지 리스트
           </div>
           <div id="s4ComboList" class="s4n-pkg-list"></div>
-          <div class="s4n-pkg-desc">선택한 자료 조합의 수업 흐름을 보고, 보관함에 담으면 자료다운 및 인쇄 수업 준비에 활용할 수 있어요.</div>
+          <div class="s4n-pkg-desc">선택한 자료 모음의 수업 흐름을 보고, 보관함에 담으면 자료다운 및 인쇄 수업 준비에 활용할 수 있어요.</div>
           <div class="s4n-pkg-btn-wrap">
-            <button class="s4n-pkg-save-btn" id="s4ActivateBtn" onclick="goStep5Detail()">선택한 조합 담기 →</button>
+            <button class="s4n-pkg-save-btn" id="s4ActivateBtn" onclick="goStep5Detail()">선택한 모음 담기 →</button>
           </div>
         </div>
       </div>
 
-      <!-- 하단 2컬럼: 수업 자료 모아보기 + 준비물 장바구니 -->
+      <!-- 하단 2단: 수업 자료 모아보기 + 교구 선택 -->
       <div class="s4-bottom-grid">
 
-        <!-- 수업 자료 모아보기 -->
+        <!-- 왼쪽: 수업 자료 모아보기 -->
         <div class="s4-panel s4-bottom-card">
           <div class="s4-bottom-card-header" style="display:flex;align-items:center;justify-content:space-between;">
             <div class="s4-bottom-card-title">
@@ -4534,14 +4576,14 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
           </div>
         </div>
 
-        <!-- 준비물 바로 장바구니로 -->
+        <!-- 오른쪽: 이 수업과 함께하면 좋은 교구 -->
         <div class="s4-panel s4-bottom-card" id="s4MallSection">
           <div class="s4-bottom-card-header">
             <div class="s4-bottom-card-title">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-              준비물 바로 장바구니로
+              이 수업과 함께하면 좋은 교구
             </div>
-            <div class="s4-bottom-card-sub">놀이에 필요한 준비물을 클릭 한 번으로 준비하세요.</div>
+            <div class="s4-bottom-card-sub">이 수업에 필요한 준비물을 선택해 장바구니에 담거나 바로 구매할 수 있어요.</div>
           </div>
           <!-- 탭 -->
           <div class="s4n-mall-tabs">
@@ -4549,17 +4591,34 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
             <button class="s4n-mall-tab" onclick="switchMallTab(this,1)">유아 준비 (5)</button>
             <button class="s4n-mall-tab" onclick="switchMallTab(this,2)">추천 상품 (4)</button>
           </div>
-          <div class="s4-product-list" id="s4ProductList"></div>
-          <div class="s4-mall-actions" style="padding:14px 22px 20px;">
-            <button class="s4-mall-btn-ghost" onclick="openMallAll()">키드키즈 몰</button>
-            <button class="s4-mall-btn-fill" onclick="addAllToCart()">모두 장바구니에</button>
+          <!-- 전체 선택 / 해제 바 -->
+          <div class="s4mall-ctrl-bar">
+            <div class="s4mall-ctrl-left">
+              <button class="s4mall-ctrl-btn" onclick="selectAllMall()">전체 선택</button>
+              <span class="s4mall-ctrl-divider">|</span>
+              <button class="s4mall-ctrl-btn" onclick="deselectAllMall()">선택 해제</button>
+            </div>
+            <span class="s4mall-sel-count" id="s4MallSelCount">0개 선택</span>
+          </div>
+          <!-- 상품 리스트 (스크롤 없음, 자연 늘어남) -->
+          <div class="s4mall-product-list" id="s4ProductList"></div>
+          <!-- 선택 요약 + CTA (합계 가격 없음) -->
+          <div class="s4mall-summary">
+            <div class="s4mall-summary-info">
+              <span class="s4mall-summary-count" id="s4MallSummaryCount">선택한 교구 없음</span>
+              <span class="s4mall-summary-hint" id="s4MallSummaryHint">필요한 교구를 선택해 장바구니에 담거나 바로 구매할 수 있어요.</span>
+            </div>
+            <div class="s4mall-summary-btns">
+              <button class="s4mall-btn-cart" id="s4MallBtnCart" onclick="mallCartAction()" disabled>장바구니 담기</button>
+              <button class="s4mall-btn-buy" id="s4MallBtnBuy" onclick="mallBuyNow()" disabled>바로 구매</button>
+            </div>
           </div>
         </div>
 
       </div>
 
       <div class="bottom-actions">
-        <button class="btn btn-ghost" onclick="goStep(3)">← 자료 조합 목록으로 돌아가기</button>
+        <button class="btn btn-ghost" onclick="goStep(3)">← 자료 모음 목록으로 돌아가기</button>
       </div>
     </div>
 
@@ -4568,12 +4627,12 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
       <div class="panel-header" style="text-align:center;padding:20px 0 8px">
         <div class="done-icon">✅</div>
         <div class="panel-step-badge">Step 05 · 완료</div>
-        <div class="panel-title" id="s5FinalTitle">선택한 자료 조합이 MY보관함에 담겼어요</div>
+        <div class="panel-title" id="s5FinalTitle">선택한 자료 모음이 MY보관함에 담겼어요</div>
         <div class="panel-desc" id="packageDesc">선택한 놀이자료와 놀이 흐름이 담겼어요. 필요한 자료를 확인하거나 다운로드해 바로 활용해 보세요.</div>
       </div>
       <div class="result-package">
         <div class="result-header">
-          <div><h3 id="resultTitle">담긴 자료 조합</h3><p id="resultMeta">총 자료 0종 (중복 제외 0종)</p></div>
+          <div><h3 id="resultTitle">담긴 자료 모음</h3><p id="resultMeta">총 자료 0종 (중복 제외 0종)</p></div>
           <div class="result-done-badge">MY보관함 담기 완료<br><span id="resultCount" style="font-size:18px;font-weight:900">0종</span></div>
         </div>
         <div class="result-items" id="resultItems"></div>
@@ -4593,9 +4652,9 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
           MY보관함에서 확인하기
         </button>
         <!-- 유틸 버튼 -->
-        <button class="step5-cta-secondary" onclick="alert('조합 자료 다운로드를 시작합니다.')">
+        <button class="step5-cta-secondary" onclick="alert('모음 자료 다운로드를 시작합니다.')">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          조합 자료 전체 다운로드
+          모음 자료 전체 다운로드
         </button>
         <button class="step5-cta-secondary" onclick="alert('놀이 준비물을 장바구니에 담았습니다.')">
           🛍 놀이 준비물 구매하기
@@ -4605,7 +4664,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
         <!-- 하단 보조 -->
         <button class="step5-cta-ghost" onclick="goStep(3)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-          자료 조합 수정하기
+          자료 모음 수정하기
         </button>
         <button class="step5-cta-ghost" onclick="restart()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
@@ -4688,7 +4747,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
     <div class="mybox-modal-head">
       <div>
         <div class="mybox-modal-title">📥 MY 보관함</div>
-        <div class="mybox-modal-pkg-name" id="myboxPkgName">조합 자료 목록</div>
+        <div class="mybox-modal-pkg-name" id="myboxPkgName">모음 자료 목록</div>
       </div>
       <button class="mybox-modal-close" onclick="closeMyboxModal()">✕</button>
     </div>
@@ -4697,7 +4756,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
     </div>
     <div class="mybox-modal-foot">
       <button class="mybox-foot-btn ghost" onclick="closeMyboxModal()">닫기</button>
-      <button class="mybox-foot-btn primary" onclick="closeMyboxModal();showDemo()">⬇ 조합 자료 전체 다운로드</button>
+      <button class="mybox-foot-btn primary" onclick="closeMyboxModal();showDemo()">⬇ 모음 자료 전체 다운로드</button>
     </div>
   </div>
 </div>
@@ -4737,7 +4796,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 /* ── 데이터 ─────────────────────────────────────────── */
 const PACKAGES = [
   { teacher:"김민지 선생님", school:"서울 한강유치원", age:"5세", month:"3월",
-    title:"봄 새학기 친구 사귀기 자료 조합", desc:"이름 카드·감정 표정 게임으로 첫 만남을 즐겁게!",
+    title:"봄 새학기 친구 사귀기 자료 모음", desc:"이름 카드·감정 표정 게임으로 첫 만남을 즐겁게!",
     tags:["새학기","사회성","5세"], rating:4.9, uses:312, color:"#FF6B6B", av:"김",
     img:"https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=400&h=150&fit=crop&auto=format" },
   { teacher:"박준호 선생님", school:"부산 해운대어린이집", age:"7세", month:"4월",
@@ -4745,7 +4804,7 @@ const PACKAGES = [
     tags:["봄","자연","탐구"], rating:4.8, uses:287, color:"#4ECDC4", av:"박",
     img:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&h=150&fit=crop&auto=format" },
   { teacher:"이수연 선생님", school:"대구 수성 꼬마숲어린이집", age:"6세", month:"3월",
-    title:"협동 미션 신체놀이 자료 조합", desc:"팀 미션 게임으로 배려·협동심을 기르는 활동",
+    title:"협동 미션 신체놀이 자료 모음", desc:"팀 미션 게임으로 배려·협동심을 기르는 활동",
     tags:["협동","신체","게임"], rating:4.7, uses:198, color:"#45B7D1", av:"이",
     img:"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=150&fit=crop&auto=format" },
   { teacher:"최영우 선생님", school:"인천 송도 햇살유치원", age:"5세", month:"5월",
@@ -4753,7 +4812,7 @@ const PACKAGES = [
     tags:["감정","역할극","표현"], rating:4.9, uses:421, color:"#F7B731", av:"최",
     img:"https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400&h=150&fit=crop&auto=format" },
   { teacher:"정하은 선생님", school:"광주 첨단 꿈나무어린이집", age:"혼합", month:"3월",
-    title:"안전교육 게임형 놀이 자료 조합", desc:"교통·소방·감염예방을 보드게임 형식으로 학습",
+    title:"안전교육 게임형 놀이 자료 모음", desc:"교통·소방·감염예방을 보드게임 형식으로 학습",
     tags:["안전","건강","게임"], rating:4.6, uses:156, color:"#A29BFE", av:"정",
     img:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&h=150&fit=crop&auto=format" },
   { teacher:"한소희 선생님", school:"대전 유성 별빛유치원", age:"4세", month:"6월",
@@ -4765,7 +4824,7 @@ const PACKAGES = [
     tags:["가을","미술","자연"], rating:4.7, uses:189, color:"#00B894", av:"오",
     img:"https://images.unsplash.com/photo-1536337005238-94b997371b40?w=400&h=150&fit=crop&auto=format" },
   { teacher:"윤채원 선생님", school:"수원 영통 꼬마두뇌유치원", age:"5세", month:"10월",
-    title:"할로윈 창의 역할놀이 자료 조합", desc:"의상·분장 체험과 함께 영어 표현을 자연스럽게",
+    title:"할로윈 창의 역할놀이 자료 모음", desc:"의상·분장 체험과 함께 영어 표현을 자연스럽게",
     tags:["역할놀이","창의","영어"], rating:4.9, uses:334, color:"#E17055", av:"윤",
     img:"https://images.unsplash.com/photo-1509557965875-b88c97052f0e?w=400&h=150&fit=crop&auto=format" },
 ];
@@ -5588,7 +5647,7 @@ function goStep5(isAll){
   showLoading(isAll?'전체 패키지 생성 중':`선택 자료 ${selected.length}종 생성 중`,'AI가 유아 수업 자료를 제작하고 있습니다. 잠시만 기다려주세요',2400,()=>{
     const items=selected.length>0?selected:allMaterials;
     document.getElementById('resultTitle').textContent=selectedTopic||'새학기 적응 & 친구 사귀기';
-    document.getElementById('resultMeta').textContent=`${currentAge} · ${currentMonth} · ${currentTime} 놀이 자료 조합`;
+    document.getElementById('resultMeta').textContent=`${currentAge} · ${currentMonth} · ${currentTime} 놀이 자료 모음`;
     document.getElementById('resultCount').textContent=items.length+'종';
     document.getElementById('packageDesc').textContent=isAll?`총 ${items.length}종의 자료가 생성되어 패키지로 저장되었습니다.`:`선택하신 ${items.length}종 자료가 생성되어 패키지로 저장되었습니다.`;
     document.getElementById('resultItems').innerHTML=items.map(m=>`<div class="result-item"><span class="ri-icon">${m.icon}</span><div class="ri-text"><h5>${m.name}</h5><p>✓ 생성 완료</p></div></div>`).join('');
@@ -5741,7 +5800,7 @@ function saveAndGoSchedule(){
   showLoading('수업 계획 준비 중','패키지를 저장하고 수업 계획으로 이동합니다',800,function(){ showSchedule(); });
 }
 
-/* ── STEP5 → 내 수업계획 이동: 자료 조합 추가 ── */
+/* ── STEP5 → 내 수업계획 이동: 자료 모음 추가 ── */
 window._newlyAddedComboIds=[];
 function goToScheduleWithCombos(){
   var comboDataList=window._s4ComboDataList||[];
@@ -5764,7 +5823,7 @@ function goToScheduleWithCombos(){
   });
   window._newlyAddedComboIds=newIds;
 
-  showLoading('수업 계획으로 이동 중','자료 조합을 수업 계획에 추가하고 있습니다',700,function(){
+  showLoading('수업 계획으로 이동 중','자료 모음을 수업 계획에 추가하고 있습니다',700,function(){
     showSchedule();
     /* 2.5초 후 강조 해제 */
     setTimeout(function(){
@@ -5790,8 +5849,8 @@ function renderSchedule(){
   var queue=document.getElementById('schPkgQueue');
   if(queue){
     var base=[
-      {id:'pkg_s_01',title:'새학기 친구 인사 놀이 자료 조합',age:'5세',month:'3월',emoji:'🌱'},
-      {id:'pkg_s_02',title:'친구 소개 놀이 자료 조합',age:'5세',month:'3월',emoji:'🤝'}
+      {id:'pkg_s_01',title:'새학기 친구 인사 놀이 자료 모음',age:'5세',month:'3월',emoji:'🌱'},
+      {id:'pkg_s_02',title:'친구 소개 놀이 자료 모음',age:'5세',month:'3월',emoji:'🤝'}
     ];
     var all=savedPackages.concat(base);
     var seen={}; var uniq=all.filter(function(p){ if(seen[p.id]) return false; seen[p.id]=true; return true; });
@@ -6340,7 +6399,7 @@ function showExecute(pkgId, dateStr){
 /* ══ 자료실 데이터 ═════════════════════════════════════ */
 const ARCH_PKGS = [
   {id:1, teacher:"김민지",school:"서울 한강유치원",     age:"5세",month:"3월",time:"1시간",
-   title:"봄 새학기 친구 사귀기 자료 조합", desc:"이름 카드·감정 표정 게임으로 첫 만남을 즐겁게!",
+   title:"봄 새학기 친구 사귀기 자료 모음", desc:"이름 카드·감정 표정 게임으로 첫 만남을 즐겁게!",
    tags:["새학기","사회성","친구"],      rating:4.9,uses:521,point:50, color:"#FF6B6B",
    img:"https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=400&h=200&fit=crop",date:"2025-03-01"},
   {id:2, teacher:"박준호",school:"부산 해운대어린이집",  age:"7세",month:"3월",time:"1시간",
@@ -6348,7 +6407,7 @@ const ARCH_PKGS = [
    tags:["봄","자연","탐구"],           rating:4.8,uses:487,point:80, color:"#4ECDC4",
    img:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&h=200&fit=crop",date:"2025-03-02"},
   {id:3, teacher:"이수연",school:"대구 수성 꼬마숲어린이집",age:"6세",month:"3월",time:"40분",
-   title:"협동 미션 신체놀이 자료 조합",    desc:"팀 미션 게임으로 배려·협동심을 기르는 활동",
+   title:"협동 미션 신체놀이 자료 모음",    desc:"팀 미션 게임으로 배려·협동심을 기르는 활동",
    tags:["협동","신체","게임"],          rating:4.7,uses:398,point:50, color:"#45B7D1",
    img:"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=200&fit=crop",date:"2025-03-03"},
   {id:4, teacher:"최영우",school:"인천 송도 햇살유치원",  age:"5세",month:"3월",time:"1시간",
@@ -6356,7 +6415,7 @@ const ARCH_PKGS = [
    tags:["감정","역할극","표현"],        rating:4.9,uses:621,point:100,color:"#F7B731",
    img:"https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400&h=200&fit=crop",date:"2025-03-04"},
   {id:5, teacher:"정하은",school:"광주 첨단 꿈나무어린이집",age:"혼합",month:"3월",time:"30분",
-   title:"안전교육 게임형 놀이 자료 조합",  desc:"교통·소방·감염예방을 보드게임 형식으로 학습",
+   title:"안전교육 게임형 놀이 자료 모음",  desc:"교통·소방·감염예방을 보드게임 형식으로 학습",
    tags:["안전","건강","게임"],          rating:4.6,uses:312,point:50, color:"#A29BFE",
    img:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&h=200&fit=crop",date:"2025-03-05"},
   {id:6, teacher:"한소희",school:"대전 유성 별빛유치원",  age:"4세",month:"3월",time:"40분",
@@ -6659,32 +6718,32 @@ function archClearAll(){
 ════════════════════════════════════════════════════ */
 const TOPIC_PACKAGES = {
   topic_01:[
-    {id:'pkg_s_01',emoji:'🌱',title:'새학기 친구 인사 놀이 자료 조합',subtitle:'처음 만나는 친구와 자연스럽게 인사하고 나를 소개하는 활동',age:'5세',month:'3월',duration:'30~40분',materialCount:6,tags:['새학기','사회성','친구'],reason:'처음 만나는 친구들과 관계 형성에 적합한 기본형 자료 조합'},
-    {id:'pkg_s_02',emoji:'🤝',title:'친구 소개 놀이 자료 조합',subtitle:'이름·좋아하는 것·우리 반 친구를 알아가는 놀이형 활동',age:'5세',month:'3월',duration:'40분',materialCount:7,tags:['놀이형','관계형성','대집단'],reason:'활동성이 높은 반에 적합한 움직임 중심 자료 조합'},
-    {id:'pkg_s_03',emoji:'📸',title:'우리 반 친구 앨범 놀이 자료 조합',subtitle:'친구 얼굴을 그리고 함께 앨범을 만드는 창작 중심 활동',age:'5세',month:'3월',duration:'50분',materialCount:5,tags:['창작','미술연계','소집단'],reason:'미술 감각을 살리며 관계 형성을 유도하는 자료 조합'},
+    {id:'pkg_s_01',emoji:'🌱',title:'새학기 친구 인사 놀이 자료 모음',subtitle:'처음 만나는 친구와 자연스럽게 인사하고 나를 소개하는 활동',age:'5세',month:'3월',duration:'30~40분',materialCount:6,tags:['새학기','사회성','친구'],reason:'처음 만나는 친구들과 관계 형성에 적합한 기본형 자료 모음'},
+    {id:'pkg_s_02',emoji:'🤝',title:'친구 소개 놀이 자료 모음',subtitle:'이름·좋아하는 것·우리 반 친구를 알아가는 놀이형 활동',age:'5세',month:'3월',duration:'40분',materialCount:7,tags:['놀이형','관계형성','대집단'],reason:'활동성이 높은 반에 적합한 움직임 중심 자료 모음'},
+    {id:'pkg_s_03',emoji:'📸',title:'우리 반 친구 앨범 놀이 자료 모음',subtitle:'친구 얼굴을 그리고 함께 앨범을 만드는 창작 중심 활동',age:'5세',month:'3월',duration:'50분',materialCount:5,tags:['창작','미술연계','소집단'],reason:'미술 감각을 살리며 관계 형성을 유도하는 자료 모음'},
   ],
   topic_02:[
-    {id:'pkg_n_01',emoji:'🌸',title:'봄 씨앗 관찰 자료 조합',subtitle:'씨앗 심기부터 새싹 관찰까지 생명 탐구 4주 과정',age:'7세',month:'4월',duration:'1시간',materialCount:6,tags:['탐구','관찰','4주과정'],reason:'장기 프로젝트 수업에 적합한 체계적 자료 조합'},
-    {id:'pkg_n_02',emoji:'🌻',title:'봄 꽃 미술 탐구 자료 조합',subtitle:'봄 꽃을 관찰하고 스케치·채색하는 미술 연계 활동',age:'6세',month:'4월',duration:'50분',materialCount:5,tags:['미술','관찰','표현'],reason:'야외 관찰과 실내 표현을 연결하는 통합 자료 조합'},
+    {id:'pkg_n_01',emoji:'🌸',title:'봄 씨앗 관찰 자료 모음',subtitle:'씨앗 심기부터 새싹 관찰까지 생명 탐구 4주 과정',age:'7세',month:'4월',duration:'1시간',materialCount:6,tags:['탐구','관찰','4주과정'],reason:'장기 프로젝트 수업에 적합한 체계적 자료 모음'},
+    {id:'pkg_n_02',emoji:'🌻',title:'봄 꽃 미술 탐구 자료 모음',subtitle:'봄 꽃을 관찰하고 스케치·채색하는 미술 연계 활동',age:'6세',month:'4월',duration:'50분',materialCount:5,tags:['미술','관찰','표현'],reason:'야외 관찰과 실내 표현을 연결하는 통합 자료 모음'},
   ],
   topic_03:[
-    {id:'pkg_c_01',emoji:'🎯',title:'협동 미션 놀이 자료 조합',subtitle:'팀 미션으로 배려와 협동을 자연스럽게 배우는 활동',age:'6세',month:'3월',duration:'40분',materialCount:6,tags:['협동','신체','게임형'],reason:'팀 활동을 통해 학급 공동체 의식 형성에 적합'},
-    {id:'pkg_c_02',emoji:'🏃',title:'신체 표현 협동 자료 조합',subtitle:'몸으로 움직이며 팀워크를 쌓는 신체 중심 활동',age:'5세',month:'3월',duration:'30분',materialCount:5,tags:['신체','움직임','협동'],reason:'실내 공간에서 활발한 움직임이 가능한 자료 조합'},
+    {id:'pkg_c_01',emoji:'🎯',title:'협동 미션 놀이 자료 모음',subtitle:'팀 미션으로 배려와 협동을 자연스럽게 배우는 활동',age:'6세',month:'3월',duration:'40분',materialCount:6,tags:['협동','신체','게임형'],reason:'팀 활동을 통해 학급 공동체 의식 형성에 적합'},
+    {id:'pkg_c_02',emoji:'🏃',title:'신체 표현 협동 자료 모음',subtitle:'몸으로 움직이며 팀워크를 쌓는 신체 중심 활동',age:'5세',month:'3월',duration:'30분',materialCount:5,tags:['신체','움직임','협동'],reason:'실내 공간에서 활발한 움직임이 가능한 자료 모음'},
   ],
   topic_04:[
-    {id:'pkg_e_01',emoji:'🎭',title:'감정 표현 역할극 자료 조합',subtitle:'역할극으로 다양한 감정을 표현하고 공감하는 활동',age:'5세',month:'5월',duration:'1시간',materialCount:6,tags:['감정','역할극','공감'],reason:'정서발달과 언어 표현력을 동시에 키우는 자료 조합'},
-    {id:'pkg_e_02',emoji:'💬',title:'감정 이야기 나누기 자료 조합',subtitle:'감정 카드와 이야기 활동으로 정서를 탐구하는 활동',age:'4세',month:'4월',duration:'30분',materialCount:4,tags:['감정어휘','이야기','소집단'],reason:'어린 연령에 적합한 간결한 구성의 감정 탐구 자료 조합'},
+    {id:'pkg_e_01',emoji:'🎭',title:'감정 표현 역할극 자료 모음',subtitle:'역할극으로 다양한 감정을 표현하고 공감하는 활동',age:'5세',month:'5월',duration:'1시간',materialCount:6,tags:['감정','역할극','공감'],reason:'정서발달과 언어 표현력을 동시에 키우는 자료 모음'},
+    {id:'pkg_e_02',emoji:'💬',title:'감정 이야기 나누기 자료 모음',subtitle:'감정 카드와 이야기 활동으로 정서를 탐구하는 활동',age:'4세',month:'4월',duration:'30분',materialCount:4,tags:['감정어휘','이야기','소집단'],reason:'어린 연령에 적합한 간결한 구성의 감정 탐구 자료 모음'},
   ],
   topic_05:[
-    {id:'pkg_sf_01',emoji:'🚦',title:'안전교육 게임형 놀이 자료 조합',subtitle:'교통·소방·감염예방을 보드게임 형식으로 학습',age:'혼합',month:'3월',duration:'30분',materialCount:6,tags:['안전','게임형','혼합연령'],reason:'다양한 연령이 함께 참여 가능한 게임형 안전교육'},
+    {id:'pkg_sf_01',emoji:'🚦',title:'안전교육 게임형 놀이 자료 모음',subtitle:'교통·소방·감염예방을 보드게임 형식으로 학습',age:'혼합',month:'3월',duration:'30분',materialCount:6,tags:['안전','게임형','혼합연령'],reason:'다양한 연령이 함께 참여 가능한 게임형 안전교육'},
   ],
   topic_06:[
-    {id:'pkg_b_01',emoji:'🎵',title:'신체 표현 & 리듬 음악 놀이 자료 조합',subtitle:'음악에 맞춰 몸으로 표현하며 리듬감을 기르는 활동',age:'4세',month:'6월',duration:'40분',materialCount:6,tags:['신체','음악','창의표현'],reason:'음악과 신체를 통합한 감성 중심 자료 조합'},
+    {id:'pkg_b_01',emoji:'🎵',title:'신체 표현 & 리듬 음악 놀이 자료 모음',subtitle:'음악에 맞춰 몸으로 표현하며 리듬감을 기르는 활동',age:'4세',month:'6월',duration:'40분',materialCount:6,tags:['신체','음악','창의표현'],reason:'음악과 신체를 통합한 감성 중심 자료 모음'},
   ],
 };
 
 const PACKAGE_DETAILS_FULL = {
-  pkg_s_01:{title:'새학기 친구 인사 놀이 자료 조합',subtitle:'선택한 자료를 바탕으로 오늘 놀이를 어떻게 시작하고, 확장하고, 마무리할 수 있는지 정리했어요.',age:'5세',month:'3월',duration:'30~40분',materialCount:6,tags:['새학기','사회성','친구관계'],headline:'선택한 자료를 바탕으로 오늘 놀이를 어떻게 시작하고, 확장하고, 마무리할 수 있는지 정리했어요.',
+  pkg_s_01:{title:'새학기 친구 인사 놀이 자료 모음',subtitle:'선택한 자료를 바탕으로 오늘 놀이를 어떻게 시작하고, 확장하고, 마무리할 수 있는지 정리했어요.',age:'5세',month:'3월',duration:'30~40분',materialCount:6,tags:['새학기','사회성','친구관계'],headline:'선택한 자료를 바탕으로 오늘 놀이를 어떻게 시작하고, 확장하고, 마무리할 수 있는지 정리했어요.',
     flow:[
       {step:'도입',  time:'5분',  title:'새학기 감정 표정 카드',        desc:'설렘, 긴장, 기대 감정을 보며 아이들의 현재 마음을 자연스럽게 열어요.',        hint:'말하기 어려운 아이도 카드 선택으로 참여 가능'},
       {step:'전개',  time:'20분', title:'친구 소개 카드 도안 + 이름 게임 동영상', desc:'카드를 만들고 친구에게 소개한 뒤, 이름 익히기 게임 영상으로 분위기를 연결해요.', hint:'정적 활동과 반응형 활동을 같이 구성할 수 있어요'},
@@ -6836,7 +6895,7 @@ const PACKAGE_DETAILS_FULL = {
     scenarios:[]
   },
   /* ── [수정 2] STEP3 클릭→STEP4 발문 연동 — pkg_s_03 데이터 추가 ── */
-  pkg_s_03:{title:'우리 반 친구 앨범 자료 조합',subtitle:'친구 얼굴을 그리고 함께 앨범을 만드는 창작 중심 활동',age:'5세',month:'3월',duration:'50분',materialCount:5,tags:['창작','미술연계','소집단'],headline:'선택한 자료를 바탕으로 오늘 놀이를 어떻게 시작하고, 확장하고, 마무리할 수 있는지 정리했어요.',
+  pkg_s_03:{title:'우리 반 친구 앨범 자료 모음',subtitle:'친구 얼굴을 그리고 함께 앨범을 만드는 창작 중심 활동',age:'5세',month:'3월',duration:'50분',materialCount:5,tags:['창작','미술연계','소집단'],headline:'선택한 자료를 바탕으로 오늘 놀이를 어떻게 시작하고, 확장하고, 마무리할 수 있는지 정리했어요.',
     flow:[
       {step:'도입',  time:'5분',  title:'친구 얼굴 관찰 놀이',       desc:'짝의 얼굴을 관찰하고 특징을 말해보는 활동으로 시작해요.',  hint:'관찰력과 친밀감을 동시에 키워요'},
       {step:'전개',  time:'30분', title:'친구 초상화 그리기 + 앨범 꾸미기', desc:'친구 얼굴을 그리고 이름과 특징을 넣어 앨범 페이지를 완성해요.', hint:'완성 후 서로 보여주는 시간이 중요'},
@@ -7141,160 +7200,160 @@ var AREA_MAT_DATA={
   }
 };
 
-/* ── 영역별 자료 조합 변형 정의 (활동 방식이 다른 3종) ── */
+/* ── 영역별 자료 모음 변형 정의 (활동 방식이 다른 3종) ── */
 var AREA_VARIANTS={
   '역할':[
-    {suffix:'역할 분담 자료 조합',badge:'역할 설정형',
-     desc:'{context}를 주제로 역할과 상황을 설정하며 이야기를 만들어가는 자료 조합이에요.',
+    {suffix:'역할 분담 자료 모음',badge:'역할 설정형',
+     desc:'{context}를 주제로 역할과 상황을 설정하며 이야기를 만들어가는 자료 모음이에요.',
      points:['{context} 주제로 역할을 나누고 상황을 설정해요','대화와 행동으로 이야기를 만들어가요','소품과 배경 자료로 몰입도를 높여요']},
-    {suffix:'소품 연계 자료 조합',badge:'소품 활용형',
-     desc:'{context} 관련 소품을 활용해 역할놀이를 더욱 풍부하게 구성하는 자료 조합이에요.',
+    {suffix:'소품 연계 자료 모음',badge:'소품 활용형',
+     desc:'{context} 관련 소품을 활용해 역할놀이를 더욱 풍부하게 구성하는 자료 모음이에요.',
      points:['소품 탐색에서 시작해 자연스럽게 놀이가 이어져요','역할 교체를 통해 여러 시각을 경험해요','소품 종류에 따라 이야기가 달라져요']},
-    {suffix:'이야기 창작 자료 조합',badge:'창작 놀이형',
-     desc:'{context} 경험을 바탕으로 자신만의 이야기를 만들고 표현하는 자료 조합이에요.',
+    {suffix:'이야기 창작 자료 모음',badge:'창작 놀이형',
+     desc:'{context} 경험을 바탕으로 자신만의 이야기를 만들고 표현하는 자료 모음이에요.',
      points:['아이들이 직접 결말을 정하며 놀이해요','{context} 경험에서 출발한 이야기 창작이에요','그림과 말로 이야기를 기록하고 공유해요']}
   ],
   '쌓기':[
-    {suffix:'자유 구성 자료 조합',badge:'자유 구성형',
-     desc:'{context}를 주제로 블록과 자료를 자유롭게 배치하며 구성하는 자료 조합이에요.',
+    {suffix:'자유 구성 자료 모음',badge:'자유 구성형',
+     desc:'{context}를 주제로 블록과 자료를 자유롭게 배치하며 구성하는 자료 모음이에요.',
      points:['{context}를 상상하며 공간을 자유롭게 만들어가요','다양한 블록 자료로 표현 방식을 넓혀요','완성 후 설명하며 언어 표현까지 연결해요']},
-    {suffix:'협동 구성 자료 조합',badge:'협동 구성형',
-     desc:'{context} 주제로 친구와 함께 역할을 나눠 협동 구조물을 만드는 자료 조합이에요.',
+    {suffix:'협동 구성 자료 모음',badge:'협동 구성형',
+     desc:'{context} 주제로 친구와 함께 역할을 나눠 협동 구조물을 만드는 자료 모음이에요.',
      points:['역할을 나눠 함께 구조물을 완성해요','협력 과정에서 의사소통 능력이 길러져요','완성된 구조물로 역할놀이로 확장할 수 있어요']},
-    {suffix:'형태 탐색 자료 조합',badge:'형태 탐색형',
-     desc:'{context}의 형태와 구조를 탐색하고 재현하는 데 집중한 자료 조합이에요.',
+    {suffix:'형태 탐색 자료 모음',badge:'형태 탐색형',
+     desc:'{context}의 형태와 구조를 탐색하고 재현하는 데 집중한 자료 모음이에요.',
      points:['실제 사물의 형태를 관찰하고 쌓기로 표현해요','균형·무게 개념을 놀이로 자연스럽게 익혀요','다양한 크기와 형태의 블록을 비교해요']}
   ],
   '언어':[
-    {suffix:'이야기나누기 자료 조합',badge:'이야기 나누기형',
-     desc:'{context}를 주제로 경험을 이야기하고 생각을 나누는 언어 자료 조합이에요.',
+    {suffix:'이야기나누기 자료 모음',badge:'이야기 나누기형',
+     desc:'{context}를 주제로 경험을 이야기하고 생각을 나누는 언어 자료 모음이에요.',
      points:['{context}에 관한 경험을 자유롭게 이야기해요','그림 자료로 말하기 부담을 줄여줘요','친구 이야기를 듣고 반응하는 활동으로 이어져요']},
-    {suffix:'동화 연계 자료 조합',badge:'동화 연계형',
-     desc:'{context} 주제의 동화를 읽고 내용을 언어로 표현하는 자료 조합이에요.',
+    {suffix:'동화 연계 자료 모음',badge:'동화 연계형',
+     desc:'{context} 주제의 동화를 읽고 내용을 언어로 표현하는 자료 모음이에요.',
      points:['동화 속 상황을 언어로 재현해요','등장인물 감정을 말로 표현하는 활동이에요','동화 이후 이야기를 아이들이 직접 이어가요']},
-    {suffix:'말하기 표현 자료 조합',badge:'말하기 표현형',
-     desc:'{context}에 관한 생각을 다양한 방식으로 말하고 표현하는 자료 조합이에요.',
+    {suffix:'말하기 표현 자료 모음',badge:'말하기 표현형',
+     desc:'{context}에 관한 생각을 다양한 방식으로 말하고 표현하는 자료 모음이에요.',
      points:['사진·그림 자료를 보며 자신의 생각을 말해요','짧은 문장으로 표현하는 활동으로 시작해요','친구 앞에서 발표하며 자신감을 키워요']}
   ],
   '수·조작':[
-    {suffix:'분류 놀이 자료 조합',badge:'분류 탐색형',
-     desc:'{context} 관련 자료를 기준에 따라 분류하며 탐색하는 자료 조합이에요.',
+    {suffix:'분류 놀이 자료 모음',badge:'분류 탐색형',
+     desc:'{context} 관련 자료를 기준에 따라 분류하며 탐색하는 자료 모음이에요.',
      points:['색·모양·크기 등 다양한 기준으로 분류해요','분류 결과를 말로 설명하며 논리력이 길러져요','{context} 맥락 안에서 분류 개념을 자연스럽게 익혀요']},
-    {suffix:'순서 맞추기 자료 조합',badge:'순서 구성형',
-     desc:'{context} 관련 사건이나 과정을 순서대로 배열하는 자료 조합이에요.',
+    {suffix:'순서 맞추기 자료 모음',badge:'순서 구성형',
+     desc:'{context} 관련 사건이나 과정을 순서대로 배열하는 자료 모음이에요.',
      points:['{context}의 과정을 순서 카드로 배열해요','앞·뒤 순서를 생각하며 논리적 사고력이 길러져요','완성된 순서를 보며 이야기를 만들어요']},
-    {suffix:'규칙 게임 자료 조합',badge:'규칙 게임형',
-     desc:'{context} 주제를 규칙이 있는 조작 게임으로 경험하는 자료 조합이에요.',
+    {suffix:'규칙 게임 자료 모음',badge:'규칙 게임형',
+     desc:'{context} 주제를 규칙이 있는 조작 게임으로 경험하는 자료 모음이에요.',
      points:['간단한 규칙을 익히며 게임을 즐겨요','친구와 번갈아 가며 협력·경쟁을 경험해요','{context} 개념을 게임 안에서 자연스럽게 익혀요']}
   ],
   '음률':[
-    {suffix:'리듬 놀이 자료 조합',badge:'리듬 탐색형',
-     desc:'{context} 주제를 리듬 악기와 박자 놀이로 경험하는 자료 조합이에요.',
+    {suffix:'리듬 놀이 자료 모음',badge:'리듬 탐색형',
+     desc:'{context} 주제를 리듬 악기와 박자 놀이로 경험하는 자료 모음이에요.',
      points:['리듬 악기로 {context} 느낌을 표현해요','박자 맞추기 놀이로 집중력이 길러져요','친구와 리듬을 주고받으며 상호작용해요']},
-    {suffix:'몸표현 자료 조합',badge:'몸 표현형',
-     desc:'{context}를 주제로 음악에 맞춰 몸으로 표현하는 자료 조합이에요.',
+    {suffix:'몸표현 자료 모음',badge:'몸 표현형',
+     desc:'{context}를 주제로 음악에 맞춰 몸으로 표현하는 자료 모음이에요.',
      points:['음악을 들으며 {context}를 몸으로 표현해요','움직임을 통해 감정과 이미지를 표현해요','자유로운 몸 표현으로 창의성이 발현돼요']},
-    {suffix:'노래 연계 자료 조합',badge:'노래 연계형',
-     desc:'{context} 관련 노래와 가사 놀이로 언어와 음률을 통합하는 자료 조합이에요.',
+    {suffix:'노래 연계 자료 모음',badge:'노래 연계형',
+     desc:'{context} 관련 노래와 가사 놀이로 언어와 음률을 통합하는 자료 모음이에요.',
      points:['{context} 관련 노래를 배우고 함께 불러요','가사 내용을 바꿔 부르며 언어 활동으로 확장해요','노래 후 그림이나 움직임으로 표현해요']}
   ],
   '미술':[
-    {suffix:'색 표현 자료 조합',badge:'색 탐색형',
-     desc:'{context}를 주제로 다양한 색을 탐색하고 표현하는 자료 조합이에요.',
+    {suffix:'색 표현 자료 모음',badge:'색 탐색형',
+     desc:'{context}를 주제로 다양한 색을 탐색하고 표현하는 자료 모음이에요.',
      points:['{context}와 어울리는 색을 자유롭게 선택해요','물감·색연필 등 다양한 재료로 색을 표현해요','색 혼합과 번짐 효과를 탐색해요']},
-    {suffix:'만들기 자료 조합',badge:'만들기 활동형',
-     desc:'{context} 관련 주제로 다양한 재료를 활용해 만들기 활동을 하는 자료 조합이에요.',
+    {suffix:'만들기 자료 모음',badge:'만들기 활동형',
+     desc:'{context} 관련 주제로 다양한 재료를 활용해 만들기 활동을 하는 자료 모음이에요.',
      points:['{context}를 주제로 입체 작품을 만들어요','자르기·붙이기·접기 등 다양한 기술을 활용해요','완성 작품을 전시하며 성취감을 느껴요']},
-    {suffix:'꾸미기 자료 조합',badge:'꾸미기 표현형',
-     desc:'{context} 주제의 밑그림이나 틀을 다양한 재료로 꾸미는 자료 조합이에요.',
+    {suffix:'꾸미기 자료 모음',badge:'꾸미기 표현형',
+     desc:'{context} 주제의 밑그림이나 틀을 다양한 재료로 꾸미는 자료 모음이에요.',
      points:['{context} 관련 밑그림을 자유롭게 꾸며요','다양한 재료의 질감을 탐색하며 표현해요','완성 결과를 친구와 비교하며 감상해요']}
   ],
   '과학':[
-    {suffix:'관찰 탐구 자료 조합',badge:'관찰 탐구형',
-     desc:'{context}를 주제로 자세히 살펴보고 기록하는 과학 탐구 자료 조합이에요.',
+    {suffix:'관찰 탐구 자료 모음',badge:'관찰 탐구형',
+     desc:'{context}를 주제로 자세히 살펴보고 기록하는 과학 탐구 자료 모음이에요.',
      points:['{context}를 눈·코·손으로 자세히 관찰해요','관찰한 내용을 그림이나 말로 기록해요','변화를 비교하며 궁금한 점을 탐구해요']},
-    {suffix:'실험 놀이 자료 조합',badge:'실험 놀이형',
-     desc:'{context} 관련 간단한 실험을 통해 과학적 원리를 발견하는 자료 조합이에요.',
+    {suffix:'실험 놀이 자료 모음',badge:'실험 놀이형',
+     desc:'{context} 관련 간단한 실험을 통해 과학적 원리를 발견하는 자료 모음이에요.',
      points:['간단한 재료로 {context} 관련 실험을 해요','결과를 예측하고 확인하며 탐구력이 길러져요','실험 결과를 친구들과 비교하고 이야기해요']},
-    {suffix:'자연 탐색 자료 조합',badge:'자연 탐색형',
-     desc:'{context}를 주제로 자연물을 수집하고 관찰하는 탐구 자료 조합이에요.',
+    {suffix:'자연 탐색 자료 모음',badge:'자연 탐색형',
+     desc:'{context}를 주제로 자연물을 수집하고 관찰하는 탐구 자료 모음이에요.',
      points:['자연물을 직접 수집하고 탐색해요','{context}와 관련된 자연 변화를 관찰해요','자연물로 표현 활동까지 연결해요']}
   ],
   '이야기나누기':[
-    {suffix:'경험 나누기 자료 조합',badge:'경험 공유형',
-     desc:'{context}에 관한 아이들의 경험을 자유롭게 나누고 공감하는 자료 조합이에요.',
+    {suffix:'경험 나누기 자료 모음',badge:'경험 공유형',
+     desc:'{context}에 관한 아이들의 경험을 자유롭게 나누고 공감하는 자료 모음이에요.',
      points:['{context}와 관련된 개인 경험을 이야기해요','사진 자료로 경험을 회상하며 말하기를 도와요','친구 이야기를 듣고 공감하는 활동으로 이어져요']},
-    {suffix:'생각 나누기 자료 조합',badge:'생각 탐구형',
-     desc:'{context}에 관한 생각과 의견을 자유롭게 나누는 자료 조합이에요.',
+    {suffix:'생각 나누기 자료 모음',badge:'생각 탐구형',
+     desc:'{context}에 관한 생각과 의견을 자유롭게 나누는 자료 모음이에요.',
      points:['{context}에 대한 자신의 생각을 말해요','다양한 의견을 비교하며 사고력이 길러져요','찬성·반대 의견을 나누며 토의를 경험해요']},
-    {suffix:'그림 이야기 자료 조합',badge:'그림 연계형',
-     desc:'{context} 관련 그림이나 사진을 보며 이야기를 나누는 자료 조합이에요.',
+    {suffix:'그림 이야기 자료 모음',badge:'그림 연계형',
+     desc:'{context} 관련 그림이나 사진을 보며 이야기를 나누는 자료 모음이에요.',
      points:['그림 속 상황을 관찰하고 이야기해요','{context} 관련 사진 자료로 배경 지식을 넓혀요','그림에서 발견한 것을 친구에게 설명해요']}
   ],
   '동시/동화/동극':[
-    {suffix:'동화 감상 자료 조합',badge:'동화 감상형',
-     desc:'{context}를 주제로 한 동화를 함께 읽고 내용을 나누는 자료 조합이에요.',
+    {suffix:'동화 감상 자료 모음',badge:'동화 감상형',
+     desc:'{context}를 주제로 한 동화를 함께 읽고 내용을 나누는 자료 모음이에요.',
      points:['동화를 천천히 읽으며 내용을 파악해요','등장인물 감정을 함께 이야기해요','동화 이후 이야기를 상상해서 말해요']},
-    {suffix:'역할극 자료 조합',badge:'역할극 활동형',
-     desc:'{context} 동화를 바탕으로 역할을 나눠 극놀이로 표현하는 자료 조합이에요.',
+    {suffix:'역할극 자료 모음',badge:'역할극 활동형',
+     desc:'{context} 동화를 바탕으로 역할을 나눠 극놀이로 표현하는 자료 모음이에요.',
      points:['등장인물 역할을 나눠 극으로 표현해요','대사와 몸짓으로 이야기를 재현해요','소품과 배경 자료로 극놀이를 풍성하게 해요']},
-    {suffix:'동시 표현 자료 조합',badge:'동시 낭송형',
-     desc:'{context}를 주제로 한 동시를 리듬감 있게 낭송하고 표현하는 자료 조합이에요.',
+    {suffix:'동시 표현 자료 모음',badge:'동시 낭송형',
+     desc:'{context}를 주제로 한 동시를 리듬감 있게 낭송하고 표현하는 자료 모음이에요.',
      points:['{context} 관련 동시를 리듬감 있게 낭송해요','동시 속 표현을 몸짓으로 함께 나타내요','동시 한 줄을 바꿔 나만의 동시를 만들어요']}
   ],
   '게임':[
-    {suffix:'협동 게임 자료 조합',badge:'협동 게임형',
-     desc:'{context} 주제로 친구와 함께 협력해서 목표를 달성하는 게임 자료 조합이에요.',
+    {suffix:'협동 게임 자료 모음',badge:'협동 게임형',
+     desc:'{context} 주제로 친구와 함께 협력해서 목표를 달성하는 게임 자료 모음이에요.',
      points:['팀을 이뤄 {context} 관련 협동 게임을 해요','함께 전략을 세우며 협력을 경험해요','성공 경험으로 자신감과 친밀감이 높아져요']},
-    {suffix:'규칙 게임 자료 조합',badge:'규칙 탐색형',
-     desc:'{context}를 주제로 규칙을 이해하고 지키며 즐기는 게임 자료 조합이에요.',
+    {suffix:'규칙 게임 자료 모음',badge:'규칙 탐색형',
+     desc:'{context}를 주제로 규칙을 이해하고 지키며 즐기는 게임 자료 모음이에요.',
      points:['간단한 규칙을 배우고 게임을 시작해요','규칙을 지키며 공정하게 경쟁을 경험해요','게임 후 느낀 점을 친구와 나눠요']},
-    {suffix:'탐색 게임 자료 조합',badge:'탐색 활동형',
-     desc:'{context} 관련 미션을 수행하며 탐색하는 게임 자료 조합이에요.',
+    {suffix:'탐색 게임 자료 모음',badge:'탐색 활동형',
+     desc:'{context} 관련 미션을 수행하며 탐색하는 게임 자료 모음이에요.',
      points:['미션 카드를 뽑아 {context} 관련 활동을 해요','탐색 과정에서 집중력과 관찰력이 길러져요','미션 완료 후 경험을 친구와 공유해요']}
   ],
   '신체':[
-    {suffix:'율동 표현 자료 조합',badge:'율동 표현형',
-     desc:'{context}를 주제로 음악에 맞춰 율동을 만들어 표현하는 자료 조합이에요.',
+    {suffix:'율동 표현 자료 모음',badge:'율동 표현형',
+     desc:'{context}를 주제로 음악에 맞춰 율동을 만들어 표현하는 자료 모음이에요.',
      points:['음악을 들으며 {context} 느낌의 율동을 만들어요','동작을 반복하며 기억력과 신체 협응력이 길러져요','친구들과 함께 율동을 완성하고 발표해요']},
-    {suffix:'미션 놀이 자료 조합',badge:'미션 활동형',
-     desc:'{context} 관련 신체 미션을 수행하며 즐기는 자료 조합이에요.',
+    {suffix:'미션 놀이 자료 모음',badge:'미션 활동형',
+     desc:'{context} 관련 신체 미션을 수행하며 즐기는 자료 모음이에요.',
      points:['{context} 주제 미션 카드로 신체 활동을 해요','달리기·뛰기·균형잡기 등 다양한 동작을 경험해요','미션 성공으로 성취감과 자신감이 높아져요']},
-    {suffix:'감각 탐색 자료 조합',badge:'감각 탐색형',
-     desc:'{context}를 주제로 몸의 감각을 활용해 탐색하는 신체 자료 조합이에요.',
+    {suffix:'감각 탐색 자료 모음',badge:'감각 탐색형',
+     desc:'{context}를 주제로 몸의 감각을 활용해 탐색하는 신체 자료 모음이에요.',
      points:['눈·귀·손발 등 감각을 활용한 활동이에요','{context}를 다양한 감각으로 경험해요','감각 탐색 후 느낌을 말로 표현해요']}
   ],
   '바깥놀이':[
-    {suffix:'자연 탐구 자료 조합',badge:'자연 탐구형',
-     desc:'{context}를 주제로 바깥에서 자연을 관찰하고 탐구하는 자료 조합이에요.',
+    {suffix:'자연 탐구 자료 모음',badge:'자연 탐구형',
+     desc:'{context}를 주제로 바깥에서 자연을 관찰하고 탐구하는 자료 모음이에요.',
      points:['바깥에서 {context} 관련 자연물을 찾아요','발견한 것을 관찰하고 기록지에 남겨요','자연 탐구 결과를 친구들과 나눠요']},
-    {suffix:'몸 활동 자료 조합',badge:'몸 활동형',
-     desc:'{context} 주제로 바깥에서 전신을 활발하게 움직이는 자료 조합이에요.',
+    {suffix:'몸 활동 자료 모음',badge:'몸 활동형',
+     desc:'{context} 주제로 바깥에서 전신을 활발하게 움직이는 자료 모음이에요.',
      points:['넓은 공간에서 {context} 관련 몸 활동을 해요','전신 운동으로 기초 체력이 길러져요','친구와 함께하는 놀이로 협력을 경험해요']},
-    {suffix:'감각 탐색 자료 조합',badge:'감각 놀이형',
-     desc:'{context}를 주제로 바깥에서 다양한 감각을 활용해 탐색하는 자료 조합이에요.',
+    {suffix:'감각 탐색 자료 모음',badge:'감각 놀이형',
+     desc:'{context}를 주제로 바깥에서 다양한 감각을 활용해 탐색하는 자료 모음이에요.',
      points:['바깥에서 {context}를 소리·냄새·촉감으로 탐색해요','계절 변화를 감각으로 느끼고 표현해요','탐색 경험을 그림이나 말로 기록해요']}
   ],
   '안전교육':[
-    {suffix:'상황 학습 자료 조합',badge:'상황 학습형',
-     desc:'{context} 관련 안전 상황을 그림·영상으로 배우는 자료 조합이에요.',
+    {suffix:'상황 학습 자료 모음',badge:'상황 학습형',
+     desc:'{context} 관련 안전 상황을 그림·영상으로 배우는 자료 모음이에요.',
      points:['{context} 관련 위험 상황을 그림으로 확인해요','안전 규칙을 이야기 나누며 이해해요','일상에서 실천할 수 있는 방법을 정리해요']},
-    {suffix:'역할 연습 자료 조합',badge:'역할 연습형',
-     desc:'{context} 안전 상황을 역할극으로 경험하며 대처 방법을 익히는 자료 조합이에요.',
+    {suffix:'역할 연습 자료 모음',badge:'역할 연습형',
+     desc:'{context} 안전 상황을 역할극으로 경험하며 대처 방법을 익히는 자료 모음이에요.',
      points:['위험 상황을 역할극으로 실감 나게 연습해요','안전 행동을 반복 연습하며 몸에 익혀요','친구가 연습하는 것을 보며 함께 배워요']},
-    {suffix:'놀이 탐색 자료 조합',badge:'놀이 탐색형',
-     desc:'{context} 안전 개념을 게임과 놀이로 즐겁게 익히는 자료 조합이에요.',
+    {suffix:'놀이 탐색 자료 모음',badge:'놀이 탐색형',
+     desc:'{context} 안전 개념을 게임과 놀이로 즐겁게 익히는 자료 모음이에요.',
      points:['{context} 안전 규칙을 카드 게임으로 배워요','놀이 속에서 안전 행동이 자연스럽게 습득돼요','재미있는 활동으로 안전 교육 집중도가 높아요']}
   ],
   '생활습관':[
-    {suffix:'따라 하기 자료 조합',badge:'모방 학습형',
-     desc:'{context} 관련 생활습관을 그림이나 영상을 따라 배우는 자료 조합이에요.',
+    {suffix:'따라 하기 자료 모음',badge:'모방 학습형',
+     desc:'{context} 관련 생활습관을 그림이나 영상을 따라 배우는 자료 모음이에요.',
      points:['그림 자료를 보며 {context} 습관을 따라 해요','단계별 사진 자료로 순서를 쉽게 익혀요','선생님·친구를 따라 하며 자연스럽게 습득해요']},
-    {suffix:'순서 익히기 자료 조합',badge:'순서 학습형',
-     desc:'{context} 관련 생활 순서를 카드와 놀이로 익히는 자료 조합이에요.',
+    {suffix:'순서 익히기 자료 모음',badge:'순서 학습형',
+     desc:'{context} 관련 생활 순서를 카드와 놀이로 익히는 자료 모음이에요.',
      points:['순서 카드를 배열하며 생활 순서를 익혀요','{context} 습관의 이유를 이야기로 이해해요','순서대로 실천해 보며 성취감을 느껴요']},
-    {suffix:'스스로 하기 자료 조합',badge:'자기 주도형',
-     desc:'{context} 생활습관을 스스로 실천하도록 돕는 자료 조합이에요.',
+    {suffix:'스스로 하기 자료 모음',badge:'자기 주도형',
+     desc:'{context} 생활습관을 스스로 실천하도록 돕는 자료 모음이에요.',
      points:['{context} 습관을 스스로 체크리스트로 확인해요','혼자서 실천하며 자립심이 길러져요','성공 경험을 친구들과 나눠 동기를 높여요']}
   ]
 };
@@ -7332,7 +7391,7 @@ function _generateStep3Data(){
       function repl(str){ return str.replace(/{context}/g,context).replace(/{area}/g,aDisp); }
       var c={
         _pkgId:nextPkg(),
-        rank:'조합 '+(vi+1), rankCls:rankCls[vi],
+        rank:'모음 '+(vi+1), rankCls:rankCls[vi],
         type:v.badge,
         matCount:mats.length,
         title:context+' '+v.suffix,
@@ -7358,10 +7417,10 @@ function _generateStep3Data(){
     intMats.push('놀이 기록지');
     var mixCard={
       _pkgId:nextPkg(),
-      rank:'조합 1', rankCls:'s3-rank-0',
+      rank:'모음 1', rankCls:'s3-rank-0',
       type:'통합형',
       matCount:intMats.length,
-      title:intDisps.join('·')+' 통합 자료 조합',
+      title:intDisps.join('·')+' 통합 자료 모음',
       desc:'선택한 놀이 영역을 하나의 흐름으로 연결해 탐색–표현–확장 놀이가 가능하도록 구성했어요.',
       points:[
         intDisps.join('·')+' 영역을 자연스럽게 연결했어요',
@@ -7411,8 +7470,8 @@ function renderStep3Cards(){
   cards.push({
     areaChip:'AI 추천', isAI:true,
     matCount:limitedAreas.length+1,
-    title:context+' 루틴 놀이 자료 조합',
-    desc:'도입부터 마무리까지 바로 활용하기 좋은 AI 추천 조합이에요.',
+    title:context+' 루틴 놀이 자료 모음',
+    desc:'도입부터 마무리까지 바로 활용하기 좋은 AI 추천 모음이에요.',
     areas:limitedAreas, materials:[], isIntegrated:limitedAreas.length>=2
   });
 
@@ -7426,7 +7485,7 @@ function renderStep3Cards(){
   var html='<div class="s3-simple-grid">';
   cards.forEach(function(c,idx){
     var topChip=c.isAI
-      ? '<span class="s3-chip s3-chip-ai">✨ AI 추천</span><span class="s3-chip-sub">추천 조합</span>'
+      ? '<span class="s3-chip s3-chip-ai">✨ AI 추천</span><span class="s3-chip-sub">추천 모음</span>'
       : '<span class="s3-chip">'+c.areaChip+'</span><span class="s3-chip-sub">자료 '+c.matCount+'종</span>';
     var kws=c.isAI?AI_KW:(AREA_KEYWORDS[c.areas[0]]||['탐색','표현','정리']);
     var kwHtml='<div class="s3-kw-chips">'+kws.map(function(k){return '<span class="s3-kw-chip">'+k+'</span>';}).join('')+'</div>';
@@ -7436,14 +7495,14 @@ function renderStep3Cards(){
         '<div class="s3-chip-row">'+topChip+'</div>'+
         '<div class="s3-pkg-title">'+c.title+'</div>'+
         kwHtml+
-        '<button class="s3-select-btn" id="s3-btn-'+idx+'" onclick="event.stopPropagation();selectStep3Card('+idx+')">이 조합으로 보기</button>'+
+        '<button class="s3-select-btn" id="s3-btn-'+idx+'" onclick="event.stopPropagation();selectStep3Card('+idx+')">이 모음으로 보기</button>'+
       '</div>';
   });
   html+='</div>';
   grid.innerHTML=html;
 
   var b4=document.getElementById('btnStep4');
-  if(b4){b4.disabled=true;b4.style.opacity='.5';b4.style.cursor='not-allowed';b4.textContent='선택한 자료 조합으로 놀이 흐름 보기 →';}
+  if(b4){b4.disabled=true;b4.style.opacity='.5';b4.style.cursor='not-allowed';b4.textContent='선택한 자료 모음으로 놀이 흐름 보기 →';}
 }
 
 /* Step3 복수 선택 상태 */
@@ -7468,7 +7527,7 @@ function selectStep3Card(idx){
         warn=document.createElement('div');
         warn.id='s3SelectWarn';
         warn.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1e2d3d;color:#fff;font-size:13px;font-weight:700;padding:10px 22px;border-radius:20px;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.3);';
-        warn.textContent='자료 조합은 최대 3개까지 선택할 수 있어요.';
+        warn.textContent='자료 모음은 최대 3개까지 선택할 수 있어요.';
         document.body.appendChild(warn);
         setTimeout(function(){if(warn.parentNode)warn.parentNode.removeChild(warn);},2000);
       }
@@ -7489,7 +7548,7 @@ function selectStep3Card(idx){
       b4.textContent='놀이 흐름 보기('+cnt+'개) →';
     } else {
       b4.disabled=true;b4.style.opacity='.5';b4.style.cursor='not-allowed';
-      b4.textContent='선택한 자료 조합으로 놀이 흐름 보기 →';
+      b4.textContent='선택한 자료 모음으로 놀이 흐름 보기 →';
     }
   }
 
@@ -7518,7 +7577,7 @@ function _syncStep3Cards(){
       if(num){num.textContent=pos+1;num.style.display='flex';}
     } else {
       if(el) el.classList.remove('selected');
-      if(btn){btn.textContent='이 조합으로 보기';btn.classList.remove('s3-btn-selected');}
+      if(btn){btn.textContent='이 모음으로 보기';btn.classList.remove('s3-btn-selected');}
       if(num) num.style.display='none';
     }
   });
@@ -7654,7 +7713,7 @@ function goStep4FromStep3(){
   if(!sel.length) return;
 
   var selectedCards=sel.map(function(idx){return allCards[idx];}).filter(Boolean);
-  showLoading('자료 흐름을 구성하고 있습니다','선택한 자료 조합을 바탕으로 놀이 흐름을 정리하고 있습니다',1200,function(){
+  showLoading('자료 흐름을 구성하고 있습니다','선택한 자료 모음을 바탕으로 놀이 흐름을 정리하고 있습니다',1200,function(){
     var dataList=selectedCards.map(function(c){return _buildDynamicStep4Data(c);});
     window._s4ComboDataList=dataList;
     renderStep4MultiCombo(dataList);
@@ -7662,7 +7721,7 @@ function goStep4FromStep3(){
   });
 }
 
-/* STEP4: 복수 자료 조합 렌더 */
+/* STEP4: 복수 자료 모음 렌더 */
 function renderStep4MultiCombo(dataList){
   if(!dataList||!dataList.length) return;
 
@@ -7690,7 +7749,7 @@ function renderStep4MultiCombo(dataList){
     }).join('');
   }
 
-  /* 첫 번째 조합 상세 표시 */
+  /* 첫 번째 모음 상세 표시 */
   showComboDetail(0);
 
   /* CTA 버튼 초기 텍스트 */
@@ -7736,10 +7795,10 @@ function _syncS4CtaBtn(){
   var btn=document.getElementById('s4ActivateBtn');
   if(!btn) return;
   if(cnt>0){
-    btn.textContent='선택한 조합 '+cnt+'개 담기 →';
+    btn.textContent='선택한 모음 '+cnt+'개 담기 →';
     btn.disabled=false; btn.style.opacity='1'; btn.style.cursor='pointer';
   } else {
-    btn.textContent='자료 조합을 선택해 주세요';
+    btn.textContent='자료 모음을 선택해 주세요';
     btn.disabled=true; btn.style.opacity='.5'; btn.style.cursor='not-allowed';
   }
 }
@@ -7758,7 +7817,7 @@ function toggleS4Combo(idx){
         warn=document.createElement('div');
         warn.id='s4CheckWarn';
         warn.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1e2d3d;color:#fff;font-size:13px;font-weight:700;padding:10px 22px;border-radius:20px;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.3);white-space:nowrap;';
-        warn.textContent='최소 1개 이상의 자료 조합을 선택해 주세요.';
+        warn.textContent='최소 1개 이상의 자료 모음을 선택해 주세요.';
         document.body.appendChild(warn);
         setTimeout(function(){if(warn.parentNode)warn.parentNode.removeChild(warn);},2200);
       }
@@ -7778,7 +7837,7 @@ function toggleS4Combo(idx){
   _syncS4CtaBtn();
 }
 
-/* STEP4: 특정 조합 상세 표시 */
+/* STEP4: 특정 모음 상세 표시 */
 function showComboDetail(idx){
   var dataList=window._s4ComboDataList||[];
   var d=dataList[idx]; if(!d) return;
@@ -7906,7 +7965,7 @@ function _renderDeduplicatedMaterials(dataList){
     var ic=m.type?m.type.replace(/\s/g,''):'기본';
     var isGame=m.type==='게이미피케이션';
     var comboChips=(m.combos||[]).length>1
-      ? '<div class="s4-mat-combo-label">'+m.combos.map(function(c){return '<span class="s4-mat-combo-chip">'+c.replace(/ 자료 조합$/,'')+'</span>';}).join('')+'</div>'
+      ? '<div class="s4-mat-combo-label">'+m.combos.map(function(c){return '<span class="s4-mat-combo-chip">'+c.replace(/ 자료 모음$/,'')+'</span>';}).join('')+'</div>'
       : '';
     return '<div class="s4-full-mat-item'+(isGame?' mat-gamify':'')+'" onclick="openMatPreview(\''+encodeURIComponent(JSON.stringify(m))+'\')">'+
       '<div class="s4-full-mat-icon ic-'+ic+'">'+(m.icon||'📄')+'</div>'+
@@ -8307,12 +8366,12 @@ function toggleMatGrid(){
 
 /* Step5 최종 */
 function goStep5Detail(pkgId, scenIdx){
-  /* 동적 조합 경로 (STEP3→STEP4 경유) */
+  /* 동적 모음 경로 (STEP3→STEP4 경유) */
   var comboDataList=window._s4ComboDataList||[];
   var checkedIdxs=window._s4CheckedIdxs||[];
   if(comboDataList.length>0&&checkedIdxs.length>0){
     var checkedCombos=checkedIdxs.map(function(i){return comboDataList[i];}).filter(Boolean);
-    showLoading('MY보관함에 담는 중','선택한 자료 조합을 보관함에 저장하고 있습니다',900,function(){
+    showLoading('MY보관함에 담는 중','선택한 자료 모음을 보관함에 저장하고 있습니다',900,function(){
       var totalMats=0,seenKeys={},uniqueCount=0;
       checkedCombos.forEach(function(d){
         var mats=d.materials||[];
@@ -8323,11 +8382,11 @@ function goStep5Detail(pkgId, scenIdx){
         });
       });
       var te=document.getElementById('s5FinalTitle');
-      if(te) te.textContent='선택한 자료 조합이 MY보관함에 담겼어요';
+      if(te) te.textContent='선택한 자료 모음이 MY보관함에 담겼어요';
       var de=document.getElementById('packageDesc');
       if(de) de.textContent='선택한 놀이자료와 놀이 흐름이 담겼어요. 필요한 자료를 확인하거나 다운로드해 바로 활용해 보세요.';
       var rt=document.getElementById('resultTitle');
-      if(rt) rt.textContent='담긴 자료 조합 '+checkedCombos.length+'개';
+      if(rt) rt.textContent='담긴 자료 모음 '+checkedCombos.length+'개';
       var rm=document.getElementById('resultMeta');
       if(rm) rm.textContent='총 자료 '+totalMats+'종 (중복 제외 '+uniqueCount+'종)';
       var rc=document.getElementById('resultCount');
@@ -8341,7 +8400,7 @@ function goStep5Detail(pkgId, scenIdx){
       }).join('');
       var sr=document.getElementById('s5SummaryRow');
       if(sr) sr.innerHTML=
-        '<span class="s5-summary-chip">자료 조합 '+checkedCombos.length+'개</span>'+
+        '<span class="s5-summary-chip">자료 모음 '+checkedCombos.length+'개</span>'+
         '<span class="s5-summary-chip">총 자료 '+totalMats+'종</span>'+
         '<span class="s5-summary-chip">중복 제외 '+uniqueCount+'종</span>';
       goStep(5);
@@ -8358,7 +8417,7 @@ function goStep5Detail(pkgId, scenIdx){
   var sv=variants[sidx]||variants[0]||null;
   showLoading('보관함에 담는 중','선택한 자료를 정리하고 있습니다',900,function(){
     var te=document.getElementById('s5FinalTitle');
-    if(te) te.textContent='선택한 자료 조합이 MY보관함에 담겼어요';
+    if(te) te.textContent='선택한 자료 모음이 MY보관함에 담겼어요';
     var de=document.getElementById('packageDesc');
     if(de) de.textContent='선택한 놀이자료와 놀이 흐름이 담겼어요. 필요한 자료를 확인하거나 다운로드해 바로 활용해 보세요.';
     var resultMats=(sv&&sv.rightMaterials&&sv.rightMaterials.length>0)?sv.rightMaterials:(d.materials||[]);
@@ -8402,56 +8461,85 @@ var MALL_PRODUCTS = [
 var _cartItems = {};
 
 /* 상품 리스트 렌더링 */
+/* ── 선택형 준비물 UI ── */
 function renderMallProducts(){
-  var list = document.getElementById('s4ProductList');
+  var list=document.getElementById('s4ProductList');
   if(!list) return;
-  list.innerHTML = MALL_PRODUCTS.map(function(p){
-    var isAdded = !!_cartItems[p.id];
-    var priceHTML = p.origPrice
-      ? '<span class="s4-product-price">'+p.price.toLocaleString()+'원</span>'+
-        '<span class="s4-product-price-orig">'+p.origPrice.toLocaleString()+'원</span>'
-      : '<span class="s4-product-price">'+p.price.toLocaleString()+'원</span>';
-    var btnClass = 's4-cart-btn'+(isAdded?' added':'');
-    var btnTxt = isAdded ? '✓ 담김' : '담기';
-    return '<div class="s4-product-card">'+
-      '<div class="s4-product-img">'+
-        '<img src="'+p.img+'" alt="'+p.name+'" '+
-          'style="width:100%;height:100%;object-fit:cover;border-radius:9px;" '+
-          'onerror="this.parentNode.innerHTML=\'<span style=font-size:22px>'+p.emoji+'</span>\'">'+
+  var badgeClsMap={'베스트':'best','AI 추천':'ai'};
+  list.innerHTML=MALL_PRODUCTS.map(function(p){
+    var sel=!!_cartItems[p.id];
+    var bc=badgeClsMap[p.label]||'';
+    var priceOrig=p.origPrice?'<span class="s4mall-price-orig">'+p.origPrice.toLocaleString()+'원</span>':'';
+    return '<div class="s4mall-card'+(sel?' selected':'')+'" id="mallCard_'+p.id+'" onclick="toggleMallSelect(\''+p.id+'\')">'+
+      '<div class="s4mall-check"><span class="s4mall-check-mark">✓</span></div>'+
+      '<div class="s4mall-thumb">'+
+        '<img src="'+p.img+'" alt="'+p.name+'" onerror="this.parentNode.innerHTML=\'<span>'+p.emoji+'</span>\'">'+
       '</div>'+
-      '<div class="s4-product-info">'+
-        '<span class="s4-product-label">'+p.label+'</span>'+
-        '<div class="s4-product-name">'+p.name+'</div>'+
-        '<div>'+priceHTML+'</div>'+
+      '<div class="s4mall-info">'+
+        '<span class="s4mall-badge '+bc+'">'+p.label+'</span>'+
+        '<div class="s4mall-name">'+p.name+'</div>'+
+        '<div class="s4mall-price-row">'+
+          '<span class="s4mall-price">'+p.price.toLocaleString()+'원</span>'+priceOrig+
+        '</div>'+
       '</div>'+
-      '<button class="'+btnClass+'" id="cartBtn_'+p.id+'" onclick="toggleCart(\''+p.id+'\')">'+btnTxt+'</button>'+
     '</div>';
   }).join('');
+  _updateMallSummary();
 }
 
-/* 개별 담기 토글 */
-function toggleCart(pid){
-  _cartItems[pid] = !_cartItems[pid];
-  var btn = document.getElementById('cartBtn_'+pid);
-  if(btn){
-    if(_cartItems[pid]){
-      btn.textContent = '✓ 담김';
-      btn.classList.add('added');
-    } else {
-      btn.textContent = '담기';
-      btn.classList.remove('added');
-    }
-  }
-  var cnt = Object.values(_cartItems).filter(Boolean).length;
-  if(cnt > 0) alert(cnt+'개 상품이 장바구니에 담겼습니다.');
+/* 개별 선택 토글 */
+function toggleMallSelect(pid){
+  _cartItems[pid]=!_cartItems[pid];
+  var card=document.getElementById('mallCard_'+pid);
+  if(card) card.classList.toggle('selected',!!_cartItems[pid]);
+  _updateMallSummary();
 }
 
-/* 전체 담기 */
-function addAllToCart(){
-  MALL_PRODUCTS.forEach(function(p){ _cartItems[p.id] = true; });
+/* 전체 선택 */
+function selectAllMall(){
+  MALL_PRODUCTS.forEach(function(p){_cartItems[p.id]=true;});
   renderMallProducts();
-  alert('준비물 상품 '+MALL_PRODUCTS.length+'개를 장바구니에 담았습니다.');
 }
+
+/* 선택 해제 */
+function deselectAllMall(){
+  MALL_PRODUCTS.forEach(function(p){_cartItems[p.id]=false;});
+  renderMallProducts();
+}
+
+/* 요약 바 업데이트 */
+function _updateMallSummary(){
+  var selected=MALL_PRODUCTS.filter(function(p){return !!_cartItems[p.id];});
+  var cnt=selected.length;
+  var selCount=document.getElementById('s4MallSelCount');
+  var sumCount=document.getElementById('s4MallSummaryCount');
+  var sumHint=document.getElementById('s4MallSummaryHint');
+  var btnCart=document.getElementById('s4MallBtnCart');
+  var btnBuy=document.getElementById('s4MallBtnBuy');
+  if(selCount) selCount.textContent=cnt+'개 선택';
+  if(sumCount) sumCount.textContent=cnt>0?cnt+'개 교구 선택됨':'선택한 교구 없음';
+  if(sumHint) sumHint.textContent=cnt>0?'장바구니에 담거나 바로 구매할 수 있어요.':'필요한 교구를 선택해 장바구니에 담거나 바로 구매할 수 있어요.';
+  if(btnCart) btnCart.disabled=(cnt===0);
+  if(btnBuy) btnBuy.disabled=(cnt===0);
+}
+
+/* 장바구니 담기 */
+function mallCartAction(){
+  var selected=MALL_PRODUCTS.filter(function(p){return !!_cartItems[p.id];});
+  if(!selected.length) return;
+  alert(selected.length+'개 상품을 장바구니에 담았습니다.\n\n'+selected.map(function(p){return '· '+p.name+' '+p.price.toLocaleString()+'원';}).join('\n'));
+}
+
+/* 바로 구매 */
+function mallBuyNow(){
+  var selected=MALL_PRODUCTS.filter(function(p){return !!_cartItems[p.id];});
+  if(!selected.length) return;
+  var total=selected.reduce(function(s,p){return s+p.price;},0);
+  alert('바로 구매 페이지로 이동합니다.\n\n선택 상품 '+selected.length+'개 / 총 '+total.toLocaleString()+'원');
+}
+
+/* 전체 담기 (하위 호환) */
+function addAllToCart(){ selectAllMall(); }
 
 /* 전체 상품 보기 (데모) */
 function openMallAll(){
@@ -8574,7 +8662,7 @@ function _renderLessonDoc(){
 
   doc.innerHTML=
     '<div class="lpm-doc-brand">✦ KIDKIDS AI AGENT</div>'+
-    '<div class="lpm-doc-title">'+title.replace(/ 자료 조합$/,'')+' 수업 흐름안</div>'+
+    '<div class="lpm-doc-title">'+title.replace(/ 자료 모음$/,'')+' 수업 흐름안</div>'+
     '<div class="lpm-doc-subtitle">'+subtitle+'</div>'+
     '<div class="lpm-doc-chips">'+chipsHTML+'</div>'+
     flowsHTML+
